@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nex-astro-gt"
+version = "0.2.0"
+description = "Zero-GPL NASA JPL Horizons Ephemeris, Pure-NumPy Cubic Spline Manifold & Tropical Astrometry Engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "The Trinity", email = "inquiries@houseoflawpc.com" }]
+keywords = ["astronomy", "astrology", "ephemeris", "jpl-horizons", "duckdb", "spline", "placidus", "astrometry"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "duckdb>=1.1.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.10.0",
+    "nex-init>=0.2.0",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "websockets>=13.0",
+]
+
+[project.scripts]
+nex-astro-gt = "nex_astro_gt:main"
+
+[project.urls]
+Homepage = "https://github.com/Alottagoodman/nex-astro-gt"
+Repository = "https://github.com/Alottagoodman/nex-astro-gt"
+Documentation = "https://github.com/Alottagoodman/nex-astro-gt#readme"
+
+[tool.setuptools]
+py-modules = ["nex_astro_gt"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nex_astro_gt_components*"]

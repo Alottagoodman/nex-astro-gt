@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+.DS_Store
+edge_worker/node_modules/
+edge_worker/.wrangler/
+.env
+*.tmp
